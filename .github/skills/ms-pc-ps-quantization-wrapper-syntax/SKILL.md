@@ -21,3 +21,11 @@ This repository, packaged as `@alexandrepedrosaai/ms-pc-ps-quantization-wrapper-
 - This repository documents a CI invocation on pushes to `main`, pull requests to `main`, and manual dispatch. Do not claim a workflow ran unless its result is available.
 - The README reports no dedicated local test file and says the upstream syntax validator requires PowerShell 7. Do not invent additional tests, APIs, or implementation behavior.
 - In the final report, distinguish changes made, static checks performed, and checks not performed. Identify the pinned revision and evidence source when relevant; note tool/runtime availability or other limitations. Explicitly state that syntax-only evidence does not establish benchmark execution, numerical correctness, or hardware performance.
+
+## Zenith Training and Brainwave Inference Context
+
+- Perform model training locally in the configured Zenith environment. Project Brainwave is an FPGA target for inference with an already-trained model; it is not a training accelerator.
+- Keep training, model conversion/compatibility, and inference/deployment as separate stages. Treat Brainwave as a possible inference destination only after training has produced an identified artifact.
+- Do not assume a Zenith runner, hardware details, commands, data or artifact paths, resource limits, Brainwave model format, compiler/runtime, endpoint, service, or credentials. Follow only configuration documented in the project or explicitly supplied by the user; identify missing requirements instead of guessing.
+- Do not start or resume training, consume compute, incur costs, deploy, or invoke inference unless explicitly requested and the relevant authorized configuration is available. Do not claim target compatibility or successful execution without validation evidence.
+- Protect datasets, checkpoints, model artifacts, and credentials; keep them in authorized locations, preserve existing outputs, and respect applicable data/model licenses and approvals.
